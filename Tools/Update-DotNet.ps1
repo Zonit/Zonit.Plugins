@@ -32,7 +32,7 @@ Created for Zonit organization-wide .NET updates
 
 param(
     [Parameter(Mandatory=$false, ValueFromRemainingArguments=$true)]
-    [string[]]$TargetFrameworks = @("net8.0", "net9.0", "net10.0")
+    [string[]]$TargetFrameworks = @("net11.0")
 )
 
 $ErrorActionPreference = "Stop"

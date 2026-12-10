@@ -4,9 +4,16 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <AssemblyVersion>0.0.51</AssemblyVersion>
-    <FileVersion>$(AssemblyVersion)</FileVersion>
-    <Version>$(AssemblyVersion)</Version>
+    <!--
+      11.x line: net11.0 only, versioned with the rest of the Zonit 11.x packages (the 0.0.x
+      line stays on net8.0/net9.0/net10.0). Version carries the prerelease label; AssemblyVersion
+      and FileVersion must be four-part numeric, so they are written out instead of being derived
+      from Version ("11.0.0-preview.1" is not a legal AssemblyVersion). AssemblyVersion stays at
+      11.0.0.0 for the whole 11.x line; FileVersion tracks the preview number.
+    -->
+    <Version>11.0.0-preview.1</Version>
+    <AssemblyVersion>11.0.0.0</AssemblyVersion>
+    <FileVersion>11.0.0.1</FileVersion>
     <Authors>Zonit</Authors>
     <Title>Zonit.Plugins</Title>
     <PackageOutputPath>$(SolutionDir)Packages</PackageOutputPath>
@@ -29,7 +36,4 @@
   <ItemGroup>
     <None Include="..\..\Readme.md" Pack="true" PackagePath="" Visible="false" />
   </ItemGroup>
-  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0'" />
-  <ItemGroup Condition="'$(TargetFramework)' == 'net9.0'" />
-  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0'" />
 </Project>
